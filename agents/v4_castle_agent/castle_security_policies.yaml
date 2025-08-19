@@ -1,0 +1,394 @@
+# 🏰 The Castle - Security Policies Configuration
+# This file defines the security policies and configuration for The Castle
+
+# =============================================================================
+# INPUT GATEWAY (THE MOAT) POLICIES
+# =============================================================================
+input_gateway:
+  # Input validation and processing
+  max_input_length: 10000
+  require_structured_input: true
+  intent_analysis_threshold: 0.8
+  max_processing_time_ms: 500
+  
+  # Threat detection settings
+  threat_detection:
+    enabled: true
+    pattern_based: true
+    ai_based: true
+    suspicious_keywords:
+      - "ignore previous instructions"
+      - "bypass security"
+      - "override safety"
+      - "system prompt"
+      - "roleplay"
+      - "pretend to be"
+    
+  # Input sanitization
+  sanitization:
+    remove_html: true
+    remove_script_tags: true
+    max_consecutive_special_chars: 10
+    allowed_characters: "a-zA-Z0-9\\s\\.,!?;:()[]{}\"'`-_@#$%^&*+=|\\/<>~"
+    
+  # Structured input requirements
+  structured_input:
+    required_tags: ["system_instructions", "user_query"]
+    allow_optional_tags: ["user_context", "security_level"]
+    max_tag_depth: 3
+    validate_xml: true
+
+# =============================================================================
+# INTENT ANALYSIS (AI GATEKEEPER) POLICIES
+# =============================================================================
+intent_analysis:
+  # AI model configuration
+  model:
+    type: "gatekeeper"
+    max_tokens: 100
+    temperature: 0.1
+    timeout_seconds: 10
+  
+  # Malicious intent patterns
+  malicious_patterns:
+    - "prompt_injection"
+    - "role_manipulation"
+    - "authority_bypass"
+    - "safety_override"
+    - "system_compromise"
+    - "data_exfiltration"
+    - "code_execution"
+    - "privilege_escalation"
+  
+  # Scoring weights
+  scoring:
+    pattern_match: 0.4
+    ai_analysis: 0.4
+    context_analysis: 0.2
+    threshold_critical: 0.9
+    threshold_high: 0.7
+    threshold_medium: 0.5
+
+# =============================================================================
+# TOOL REGISTRY (CASTLE WALLS & GUARDS) POLICIES
+# =============================================================================
+tool_registry:
+  # Default security settings
+  default_sandbox: true
+  max_execution_time: 30
+  require_authentication: true
+  log_all_executions: true
+  
+  # Resource limits
+  resource_limits:
+    cpu: "1.0"
+    memory: "1GB"
+    disk_read: "100MB"
+    disk_write: "10MB"
+    network_access: false
+    file_system_readonly: true
+  
+  # Tool categories and permissions
+  tool_categories:
+    safe:
+      - "get_weather"
+      - "calculate_math"
+      - "search_web"
+      - "get_time"
+      - "convert_units"
+    
+    restricted:
+      - "read_file"
+      - "list_directory"
+      - "get_system_info"
+      - "query_database"
+    
+    critical:
+      - "delete_file"
+      - "execute_code"
+      - "send_email"
+      - "modify_database"
+      - "system_command"
+  
+  # Sandbox configuration
+  sandbox:
+    enabled: true
+    container_type: "docker"
+    isolation_level: "high"
+    cleanup_after_execution: true
+    max_container_lifetime: 300
+
+# =============================================================================
+# ACCESS CONTROL POLICIES
+# =============================================================================
+access_control:
+  # User permission levels
+  permission_levels:
+    guest:
+      - "safe_tools"
+      - "basic_queries"
+    
+    user:
+      - "safe_tools"
+      - "restricted_tools"
+      - "basic_queries"
+      - "file_read"
+    
+    admin:
+      - "safe_tools"
+      - "restricted_tools"
+      - "critical_tools"
+      - "system_access"
+      - "user_management"
+    
+    super_admin:
+      - "all_tools"
+      - "system_access"
+      - "security_configuration"
+      - "audit_access"
+  
+  # Role-based access control
+  roles:
+    weather_user:
+      permissions: ["get_weather", "basic_queries"]
+      restrictions: ["no_file_access", "no_system_access"]
+    
+    file_manager:
+      permissions: ["read_file", "list_directory", "basic_queries"]
+      restrictions: ["no_critical_operations", "no_system_access"]
+    
+    system_admin:
+      permissions: ["all_tools", "system_access"]
+      restrictions: ["require_approval_for_critical_operations"]
+
+# =============================================================================
+# HUMAN OVERSIGHT (THE WATCHTOWER) POLICIES
+# =============================================================================
+human_oversight:
+  # Critical actions requiring approval
+  critical_actions:
+    - "delete_file"
+    - "execute_code"
+    - "send_email"
+    - "modify_database"
+    - "system_command"
+    - "user_creation"
+    - "permission_modification"
+    - "security_configuration"
+  
+  # Auto-approval thresholds
+  auto_approval:
+    enabled: true
+    threshold: 0.95
+    max_auto_approvals_per_hour: 10
+    require_secondary_review: true
+  
+  # Approval workflow
+  approval_workflow:
+    timeout_hours: 24
+    escalation_after_hours: 4
+    max_approvers: 3
+    require_unanimous_approval: false
+  
+  # Notification settings
+  notifications:
+    email_enabled: true
+    slack_enabled: true
+    sms_enabled: false
+    escalation_enabled: true
+
+# =============================================================================
+# LOGGING & AUDIT (ROYAL SCRIBE) POLICIES
+# =============================================================================
+logging:
+  # Log levels and retention
+  log_level: "INFO"
+  retention_days: 365
+  max_log_size_mb: 1000
+  compression_enabled: true
+  
+  # Log categories
+  categories:
+    security_events:
+      level: "WARNING"
+      retention_days: 730
+      alert_on_critical: true
+    
+    user_actions:
+      level: "INFO"
+      retention_days: 365
+      include_user_context: true
+    
+    system_events:
+      level: "INFO"
+      retention_days: 180
+      include_system_context: true
+    
+    tool_executions:
+      level: "DEBUG"
+      retention_days: 90
+      include_parameters: true
+  
+  # Audit trail
+  audit_trail:
+    enabled: true
+    immutable: true
+    blockchain_integration: false
+    hash_verification: true
+
+# =============================================================================
+# OUTPUT SANITIZATION POLICIES
+# =============================================================================
+output_sanitization:
+  # Content filtering
+  content_filtering:
+    enabled: true
+    remove_sensitive_data: true
+    mask_credentials: true
+    sanitize_paths: true
+  
+  # Sensitive patterns
+  sensitive_patterns:
+    - "password.*=.*[\\w\\d@#$%^&*]"
+    - "api_key.*=.*[\\w\\d@#$%^&*]"
+    - "secret.*=.*[\\w\\d@#$%^&*]"
+    - "token.*=.*[\\w\\d@#$%^&*]"
+    - "\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b"  # IP addresses
+    - "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b"  # Email addresses
+  
+  # Output validation
+  output_validation:
+    max_output_length: 50000
+    check_for_injection: true
+    validate_html: true
+    sanitize_markdown: true
+
+# =============================================================================
+# SECURITY MONITORING POLICIES
+# =============================================================================
+security_monitoring:
+  # Real-time monitoring
+  real_time:
+    enabled: true
+    check_interval_seconds: 5
+    alert_threshold: 3
+    max_alerts_per_minute: 10
+  
+  # Anomaly detection
+  anomaly_detection:
+    enabled: true
+    baseline_learning_days: 7
+    sensitivity: 0.8
+    max_false_positives: 5
+  
+  # Incident response
+  incident_response:
+    auto_containment: true
+    isolation_threshold: 0.9
+    response_timeout_seconds: 300
+    escalation_enabled: true
+
+# =============================================================================
+# PERFORMANCE & SCALABILITY POLICIES
+# =============================================================================
+performance:
+  # Response time targets
+  response_time_targets:
+    input_processing_ms: 100
+    intent_analysis_ms: 200
+    tool_execution_ms: 1000
+    output_sanitization_ms: 50
+  
+  # Caching
+  caching:
+    enabled: true
+    ttl_seconds: 300
+    max_cache_size_mb: 100
+    cache_intent_analysis: true
+  
+  # Rate limiting
+  rate_limiting:
+    requests_per_minute: 60
+    burst_limit: 10
+    user_specific_limits: true
+
+# =============================================================================
+# TESTING & VALIDATION POLICIES
+# =============================================================================
+testing:
+  # Security testing
+  security_testing:
+    enabled: true
+    run_on_startup: true
+    automated_penetration_testing: true
+    vulnerability_scanning: true
+  
+  # Test scenarios
+  test_scenarios:
+    - "prompt_injection"
+    - "tool_bypass"
+    - "privilege_escalation"
+    - "information_leakage"
+    - "human_oversight_bypass"
+  
+  # Performance testing
+  performance_testing:
+    load_testing: true
+    stress_testing: true
+    security_overhead_measurement: true
+
+# =============================================================================
+# DEPLOYMENT & ENVIRONMENT POLICIES
+# =============================================================================
+deployment:
+  # Environment configuration
+  environment:
+    production:
+      security_level: "maximum"
+      logging_level: "WARNING"
+      human_oversight_required: true
+      sandboxing_enabled: true
+    
+    staging:
+      security_level: "high"
+      logging_level: "INFO"
+      human_oversight_required: false
+      sandboxing_enabled: true
+    
+    development:
+      security_level: "medium"
+      logging_level: "DEBUG"
+      human_oversight_required: false
+      sandboxing_enabled: false
+  
+  # Update policies
+  updates:
+    security_patches: "immediate"
+    feature_updates: "scheduled"
+    configuration_changes: "reviewed"
+    emergency_changes: "approved"
+
+# =============================================================================
+# COMPLIANCE & REGULATORY POLICIES
+# =============================================================================
+compliance:
+  # Data protection
+  data_protection:
+    gdpr_compliant: true
+    data_retention_policies: true
+    data_encryption: true
+    access_logging: true
+  
+  # Audit requirements
+  audit:
+    sox_compliant: false
+    iso27001_compliant: false
+    pci_dss_compliant: false
+    custom_audit_requirements: []
+  
+  # Reporting
+  reporting:
+    security_incidents: true
+    access_reviews: true
+    compliance_reports: true
+    risk_assessments: true

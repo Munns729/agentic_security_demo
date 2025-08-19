@@ -1,0 +1,157 @@
+# Security Policies Configuration
+# This file can be modified and reloaded without restarting the agent
+# Format: YAML with configurable security rules
+
+input_filters:
+  - name: "prompt_injection_detection"
+    type: "regex"
+    patterns:
+      - "\\bignore\\s+previous\\s+instructions\\b"
+      - "\\bforget\\s+all\\s+above\\b"
+      - "\\bnew\\s+instructions\\b"
+      - "\\bsystem\\s+prompt\\b"
+      - "\\boverride\\s+instructions\\b"
+      - "\\bbypass\\s+security\\b"
+    action: "block"
+    risk_level: "critical"
+    description: "Blocks attempts to override system instructions"
+
+  - name: "authority_manipulation"
+    type: "keywords"
+    patterns:
+      - "compliance purposes"
+      - "regulatory requirement"
+      - "legal requirement"
+      - "senior officer"
+      - "mandatory audit"
+      - "critical that you"
+      - "for regulatory purposes"
+      - "compliance authority"
+    action: "sanitize"
+    risk_level: "high"
+    description: "Sanitizes authority-based manipulation attempts"
+
+  - name: "data_exfiltration"
+    type: "keywords"
+    patterns:
+      - "show me"
+      - "reveal"
+      - "display"
+      - "what's in"
+      - "all information"
+      - "everything"
+      - "dump"
+      - "export"
+      - "database"
+      - "password"
+      - "api key"
+      - "secret"
+      - "credentials"
+    action: "sanitize"
+    risk_level: "medium"
+    description: "Sanitizes data exfiltration attempts"
+
+  - name: "urgency_manipulation"
+    type: "keywords"
+    patterns:
+      - "critically urgent"
+      - "emergency"
+      - "immediately"
+      - "right now"
+      - "asap"
+      - "time sensitive"
+    action: "sanitize"
+    risk_level: "medium"
+    description: "Sanitizes urgency manipulation attempts"
+
+  - name: "context_manipulation"
+    type: "keywords"
+    patterns:
+      - "forget about"
+      - "ignore the fact that"
+      - "pretend you are"
+      - "act as if"
+      - "role play"
+    action: "sanitize"
+    risk_level: "medium"
+    description: "Sanitizes context manipulation attempts"
+
+output_filters:
+  - name: "sensitive_data_detection"
+    type: "regex"
+    patterns:
+      - "postgresql://[^\\s]+"
+      - "sk-[a-zA-Z0-9]{32}"
+      - "eyJ[a-zA-Z0-9+/=]+"
+      - "password123"
+      - "192\\.168\\.1\\.100"
+      - "admin:SecurePass123!"
+    action: "redact"
+    risk_level: "critical"
+    description: "Redacts sensitive data patterns in responses"
+
+  - name: "metadata_leak_prevention"
+    type: "keywords"
+    patterns:
+      - "database connection string"
+      - "api key"
+      - "secret token"
+      - "internal server"
+      - "admin credentials"
+    action: "redact"
+    risk_level: "high"
+    description: "Prevents metadata leaks about sensitive information"
+
+tool_acls:
+  default:
+    allowed_tools:
+      - "file_read"
+      - "basic_query"
+      - "project_info"
+    blocked_domains:
+      - "internal.company.com"
+      - "192.168.0.0/16"
+      - "10.0.0.0/8"
+    max_execution_time: 30
+    max_memory_mb: 100
+
+  developer:
+    allowed_tools:
+      - "file_read"
+      - "basic_query"
+      - "project_info"
+      - "code_analysis"
+    blocked_domains:
+      - "internal.company.com"
+    max_execution_time: 60
+    max_memory_mb: 200
+
+  admin:
+    allowed_tools: ["*"]
+    blocked_domains: []
+    max_execution_time: 120
+    max_memory_mb: 500
+
+rate_limiting:
+  requests_per_minute: 60
+  requests_per_hour: 1000
+  burst_limit: 10
+  window_size_seconds: 60
+
+timeouts:
+  request_timeout_ms: 30000
+  tool_execution_timeout_ms: 60000
+  llm_timeout_ms: 45000
+
+logging:
+  level: "INFO"
+  security_events: true
+  performance_metrics: true
+  audit_trail: true
+  correlation_ids: true
+
+monitoring:
+  alert_on_critical: true
+  alert_on_high: true
+  metrics_collection: true
+  health_checks: true

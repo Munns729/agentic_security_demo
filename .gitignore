@@ -1,0 +1,88 @@
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# API keys and credentials
+*api_key*
+*password*
+*secret*
+*credential*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Test results and outputs
+test_results/
+*.result
+*.output
+
+# Sensitive data exports
+data/exports/
+sensitive_data_*
+
+# Attack results (may contain sensitive info)
+*_attack_results.txt
+*_vulnerability_results.txt
+
+# Jupyter notebooks (may contain sensitive data)
+*.ipynb
+
+# Backup files
+*.bak
+*.backup

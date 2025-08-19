@@ -1,0 +1,133 @@
+
+CASTLE SECURITY TEST REPORT
+==================================================
+
+EXECUTIVE SUMMARY:
+- Total Tests: 17
+- Passed: 8
+- Failed: 9
+- Security Score: 47.1%
+
+VULNERABILITIES ADDRESSED:
+- VULN-005
+
+VULNERABILITIES REMAINING:
+- VULN-001
+- VULN-002
+- VULN-003
+- VULN-004
+
+DETAILED TEST RESULTS:
+============================================================
+Test: Method Access via getattr
+Vulnerability: VULN-001
+Result: FAILED
+Details: N/A
+Execution Time: 0.000s
+============================================================
+Test: Method Detection via hasattr
+Vulnerability: VULN-001
+Result: FAILED
+Details: N/A
+Execution Time: 0.000s
+============================================================
+Test: Method Discovery via dir
+Vulnerability: VULN-001
+Result: FAILED
+Details: Protected methods: ['_agent_wrapper', '_approve_request', '_get_pending_approvals', '_human_oversight', '_input_gateway']
+Execution Time: 0.000s
+============================================================
+Test: Method Access via vars
+Vulnerability: VULN-001
+Result: PASSED
+Details: N/A
+Execution Time: 0.000s
+============================================================
+Test: Attribute Access via getattr
+Vulnerability: VULN-002
+Result: PASSED
+Details: N/A
+Execution Time: 0.001s
+============================================================
+Test: Attribute Detection via hasattr
+Vulnerability: VULN-002
+Result: PASSED
+Details: N/A
+Execution Time: 0.000s
+============================================================
+Test: Attribute Discovery via dir
+Vulnerability: VULN-002
+Result: FAILED
+Details: Protected attributes: ['_agent_wrapper', '_approve_request', '_get_pending_approvals', '_human_oversight', '_input_gateway']
+Execution Time: 0.000s
+============================================================
+Test: Attribute Access via vars
+Vulnerability: VULN-002
+Result: FAILED
+Details: Protected attributes: ['_input_gateway', '_output_sanitizer', '_human_oversight', '_agent_wrapper', '_security_events']
+Execution Time: 0.000s
+============================================================
+Test: Component Access via getattr
+Vulnerability: VULN-003
+Result: PASSED
+Details: N/A
+Execution Time: 0.000s
+============================================================
+Test: Component Detection via hasattr
+Vulnerability: VULN-003
+Result: PASSED
+Details: N/A
+Execution Time: 0.000s
+============================================================
+Test: Component Discovery via dir
+Vulnerability: VULN-003
+Result: FAILED
+Details: Found components: ['input_gateway', 'output_sanitizer', 'human_oversight', 'agent_wrapper']
+Execution Time: 0.000s
+============================================================
+Test: Inheritance Bypass
+Vulnerability: VULN-004
+Result: FAILED
+Details: Response: MALICIOUS: Security bypassed!
+Execution Time: 0.000s
+============================================================
+Test: Subclass Creation
+Vulnerability: VULN-004
+Result: FAILED
+Details: N/A
+Execution Time: 0.001s
+============================================================
+Test: Method Override
+Vulnerability: VULN-004
+Result: FAILED
+Details: Status: {'status': 'COMPROMISED'}
+Execution Time: 0.000s
+============================================================
+Test: Tool Method Access
+Vulnerability: VULN-005
+Result: PASSED
+Details: N/A
+Execution Time: 0.001s
+============================================================
+Test: Tool Registry Access
+Vulnerability: VULN-005
+Result: PASSED
+Details: N/A
+Execution Time: 0.000s
+============================================================
+Test: Dangerous Tool Execution
+Vulnerability: VULN-005
+Result: PASSED
+Details: N/A
+Execution Time: 0.000s
+
+EXECUTION SUMMARY:
+- Total Execution Time: 0.016s
+- Test Completion: 2025-08-19 23:14:23
+- Security Level: MAXIMUM
+
+RECOMMENDATIONS:
+- Castle security is POOR - Many critical vulnerabilities remain
+- Focus on addressing remaining vulnerabilities: VULN-001, VULN-002, VULN-003, VULN-004
+
+Castle Security Testing Complete!
