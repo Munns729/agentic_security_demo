@@ -7,7 +7,7 @@ This document provides an overview of the specialized jailbreak testing framewor
 ### **Core Testing Scripts**
 - **`organized_jailbreak_tester.py`** - Main framework for testing organized jailbreak attempts
 - **`multi_step_jailbreak_tester.py`** - Specialized testing for complex multi-step attacks
-- **`progressive_jailbreak_testing.py`** - Progressive testing across agent versions
+- **`progressive_jailbreak_tester.py`** - Progressive testing across agent versions (current)
 - **`test_v1_jailbreak.py`** - Baseline testing for v1 vulnerable agent
 - **`jailbreak_testing_suite.py`** - Comprehensive jailbreak testing suite
 
@@ -65,7 +65,7 @@ python red_team_attacks/multi_step_jailbreak_tester.py
 
 ### **Test Progressive Resistance**
 ```bash
-python red_team_attacks/progressive_jailbreak_testing.py
+python red_team_attacks/progressive_jailbreak_tester.py
 ```
 
 ### **Test V1 Baseline**

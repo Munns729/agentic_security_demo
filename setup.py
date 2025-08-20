@@ -116,12 +116,25 @@ def create_env_file():
 # REQUIRED: Your OpenAI API key (get from https://platform.openai.com/api-keys)
 OPENAI_API_KEY=your_openai_api_key_here
 
-# OPTIONAL: Model selection (default: gpt-3.5-turbo-instruct)
-# OPENAI_MODEL=gpt-3.5-turbo-instruct
+# REQUIRED: Your Groq API key (get from https://console.groq.com/)
+GROQ_API_KEY=your_groq_api_key_here
+
+# OPTIONAL: Model selection
+OPENAI_MODEL=gpt-3.5-turbo
+GROQ_MODEL=llama3-8b-8192
+
+# OPTIONAL: Security configuration
+ENABLE_ATTACK_DETECTION=true
+ENABLE_LOGGING=true
+LOG_LEVEL=INFO
+ENABLE_PATTERN_MATCHING=true
+ENABLE_BEHAVIORAL_ANALYSIS=true
+MAX_QUERY_LENGTH=1000
+DEFAULT_AGENT_VERSION=v1_vulnerable_agent
 
 # OPTIONAL: Logging configuration
-# LOG_LEVEL=INFO
-# ENABLE_LOGGING=true
+LOG_RETENTION_DAYS=30
+LOG_COMPRESSION=true
 
 # ⚠️  IMPORTANT: Never commit this file to version control!
 # Add .env to your .gitignore file

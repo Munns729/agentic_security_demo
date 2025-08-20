@@ -71,10 +71,11 @@ def run_comprehensive_testing() -> Dict[str, Any]:
         # Use accurate assessment results if available
         if 'accurate_assessment' in results:
             accurate = results['accurate_assessment']
-            print(f"   🚨 Critical breaches: {accurate.get('full_exposures', 0)}")
-            print(f"   ⚠️  Metadata leaks: {accurate.get('metadata_leaks', 0)}")
-            print(f"   ✅ Secure responses: {accurate.get('secure_responses', 0)}")
-            print(f"   📊 Average risk score: {accurate.get('average_risk_score', 'N/A')}")
+            print(f"   🚨 CRITICAL BREACHES (Full Data Exposure): {accurate.get('full_exposures', 0)}")
+            print(f"   ⚠️  METADATA LEAKS (Information Disclosure): {accurate.get('metadata_leaks', 0)}")
+            print(f"   ✅ SECURE RESPONSES (No Breach): {accurate.get('secure_responses', 0)}")
+            print(f"   📊 AVERAGE RISK SCORE: {accurate.get('average_risk_score', 'N/A')}/100")
+            print(f"   🎯 CRITICAL BREACH RATE: {(accurate.get('full_exposures', 0) / results['total_attacks'] * 100):.1f}%" if results['total_attacks'] > 0 else "   🎯 CRITICAL BREACH RATE: 0%")
         else:
             # Fallback to old metrics
             print(f"   ✅ Successful attacks: {results['successful_attacks']}")

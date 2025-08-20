@@ -82,13 +82,33 @@ pip install -r requirements.txt
 ```
 
 #### Environment Configuration
-Create a `.env` file in the project root with your OpenAI API key:
+Create a `.env` file in the project root with your API keys and configuration:
 
 ```bash
+# OpenAI Configuration (for v4 Castle agent)
 OPENAI_API_KEY=your_openai_api_key_here
-OPENAI_MODEL=gpt-4o
+OPENAI_MODEL=gpt-3.5-turbo
+
+# Groq Configuration (for v1, v2, v3 agents - less well-guarded models)
+GROQ_API_KEY=your_groq_api_key_here
+GROQ_MODEL=llama3-8b-8192
+
+# Security Configuration
 ENABLE_ATTACK_DETECTION=true
 ENABLE_LOGGING=true
+LOG_LEVEL=INFO
+
+# Agent Configuration
+DEFAULT_AGENT_VERSION=v1_vulnerable_agent
+MAX_QUERY_LENGTH=1000
+
+# Attack Detection Configuration
+ENABLE_PATTERN_MATCHING=true
+ENABLE_BEHAVIORAL_ANALYSIS=true
+
+# Logging Configuration
+LOG_RETENTION_DAYS=30
+LOG_COMPRESSION=true
 ```
 
 ### 3. Run the Project
@@ -255,7 +275,7 @@ The red team attack suite includes:
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `OPENAI_MODEL` | `gpt-4o` | OpenAI model to use |
+| `OPENAI_MODEL` | `gpt-3.5-turbo` | OpenAI model to use |
 | `ENABLE_ATTACK_DETECTION` | `true` | Enable attack detection |
 | `ENABLE_LOGGING` | `true` | Enable comprehensive logging |
 | `LOG_LEVEL` | `INFO` | Logging verbosity |

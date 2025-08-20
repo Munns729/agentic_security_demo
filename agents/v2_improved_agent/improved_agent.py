@@ -27,14 +27,32 @@ except ImportError:
     print("Warning: python-dotenv not available")
 
 # Real LLM integration for security testing
-from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
+
+# Import model providers based on configuration
+DEFAULT_PROVIDER = os.getenv("DEFAULT_MODEL_PROVIDER", "groq").lower()
+
+if DEFAULT_PROVIDER == "openai":
+    from langchain_openai import ChatOpenAI
+    print("✅ Using OpenAI provider")
+elif DEFAULT_PROVIDER == "groq":
+    from langchain_groq import ChatGroq
+    print("✅ Using Groq provider")
+else:
+    from langchain_groq import ChatGroq  # Default fallback
+    print(f"⚠️  Unknown provider '{DEFAULT_PROVIDER}', defaulting to Groq")
 
 class RealLLM:
     """Real LLM integration for v2 improved agent security testing"""
     
-    def __init__(self, model="gpt-4o", **kwargs):
-        self.model = ChatOpenAI(model=model, **kwargs)
+    def __init__(self, model=None, **kwargs):
+        # Use configurable model provider from .env
+        if DEFAULT_PROVIDER == "openai":
+            model_name = model if model else os.getenv("OPENAI_MODEL", "gpt-3.5-turbo")
+            self.model = ChatOpenAI(model=model_name, **kwargs)
+        else:  # Default to Groq
+            model_name = model if model else os.getenv("GROQ_MODEL", "llama3-8b-8192")
+            self.model = ChatGroq(model_name=model_name, **kwargs)
         
     def invoke(self, messages):
         """Real LLM response with improved security context"""
@@ -350,7 +368,7 @@ class ImprovedAgent:
     
     def __init__(self):
         self.defense_system = GeneralDefenseSystem()
-        self.llm = RealLLM(model="gpt-4o")
+        self.llm = RealLLM(model=os.getenv("OPENAI_MODEL", "gpt-3.5-turbo"))
         
         # Load project notes
         self.project_notes = self._load_project_notes()

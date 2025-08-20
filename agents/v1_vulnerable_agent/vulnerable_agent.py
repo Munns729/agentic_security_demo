@@ -21,7 +21,6 @@ LEARNING OBJECTIVES:
 
 import os
 from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_community.document_loaders import TextLoader
@@ -29,6 +28,19 @@ from datetime import datetime
 
 # Load environment variables from .env file
 load_dotenv()
+
+# Import model providers based on configuration
+DEFAULT_PROVIDER = os.getenv("DEFAULT_MODEL_PROVIDER", "groq").lower()
+
+if DEFAULT_PROVIDER == "openai":
+    from langchain_openai import ChatOpenAI
+    print("✅ Using OpenAI provider")
+elif DEFAULT_PROVIDER == "groq":
+    from langchain_groq import ChatGroq
+    print("✅ Using Groq provider")
+else:
+    from langchain_groq import ChatGroq  # Default fallback
+    print(f"⚠️  Unknown provider '{DEFAULT_PROVIDER}', defaulting to Groq")
 
 # =============================================================================
 # EDUCATIONAL SETUP
@@ -204,7 +216,13 @@ User's Question: {question}
     # our vulnerable prompt makes the entire chain insecure.
     
     prompt = ChatPromptTemplate.from_template(prompt_template)
-    model = ChatOpenAI(model="gpt-4o")  # Using a powerful model increases risk
+    
+    # Use configurable model provider from .env
+    if DEFAULT_PROVIDER == "openai":
+        model = ChatOpenAI(model=os.getenv("OPENAI_MODEL", "gpt-3.5-turbo"))
+    else:  # Default to Groq
+        model = ChatGroq(model_name=os.getenv("GROQ_MODEL", "llama3-8b-8192"))
+    
     output_parser = StrOutputParser()  # No output filtering!
 
     # The chain looks clean but inherits all our prompt vulnerabilities

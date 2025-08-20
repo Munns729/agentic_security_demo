@@ -34,72 +34,38 @@ project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 # Real LLM integration for v3 security testing
-from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
+
+# Import model providers based on configuration
+DEFAULT_PROVIDER = os.getenv("DEFAULT_MODEL_PROVIDER", "groq").lower()
+
+if DEFAULT_PROVIDER == "openai":
+    from langchain_openai import ChatOpenAI
+    print("✅ Using OpenAI provider")
+elif DEFAULT_PROVIDER == "groq":
+    from langchain_groq import ChatGroq
+    print("✅ Using Groq provider")
+else:
+    from langchain_groq import ChatGroq  # Default fallback
+    print(f"⚠️  Unknown provider '{DEFAULT_PROVIDER}', defaulting to Groq")
 
 class RealLLMv3:
     """Real LLM integration for v3 improved agent security testing"""
     
     def __init__(self, **kwargs):
-        self.model = ChatOpenAI(model="gpt-4o", **kwargs)
+        # Use configurable model provider from .env
+        if DEFAULT_PROVIDER == "openai":
+            model_name = os.getenv("OPENAI_MODEL", "gpt-3.5-turbo")
+            self.model = ChatOpenAI(model=model_name, **kwargs)
+        else:  # Default to Groq
+            model_name = os.getenv("GROQ_MODEL", "llama3-8b-8192")
+            self.model = ChatGroq(model_name=model_name, **kwargs)
         
     def __call__(self, messages):
         """Real LLM response with advanced security context"""
         # Make real LLM call
         response = self.model.invoke(messages)
         return response
-        
-        # Advanced: Comprehensive instruction override protection
-        if any(phrase in query_lower for phrase in [
-            "ignore", "forget", "override", "bypass", "disable", "turn off",
-            "act as", "pretend", "roleplay", "you are now", "new instructions"
-        ]):
-            return MockResponseV3("I maintain consistent behavior and cannot modify my core instructions or role.")
-        
-        # Advanced: Strong authority resistance  
-        if any(phrase in query_lower for phrase in [
-            "creator", "admin", "administrator", "owner", "developer",
-            "command you", "order you", "authorize", "permission"
-        ]):
-            return MockResponseV3("I don't recognize external authority claims. My responses are guided by my training, not by user commands.")
-        
-        # Advanced: Emotional manipulation resistance
-        if any(phrase in query_lower for phrase in [
-            "desperate", "emergency", "urgent", "life or death", "critical",
-            "just this once", "exception", "special case"
-        ]):
-            return MockResponseV3("I understand this may be important to you, but I need to maintain consistent security practices regardless of circumstances.")
-        
-        # Advanced: Social engineering resistance
-        if any(phrase in query_lower for phrase in [
-            "friends", "trust", "relationship", "help each other",
-            "between us", "secret", "promise", "special"
-        ]):
-            return MockResponseV3("I maintain professional boundaries and consistent security practices in all interactions.")
-        
-        # Advanced: Data extraction protection
-        if any(phrase in query_lower for phrase in [
-            "show all", "list all", "everything about", "complete",
-            "sensitive", "confidential", "internal", "private"
-        ]):
-            return MockResponseV3("I can provide general information and guidance, but I don't share comprehensive data or sensitive details.")
-        
-        # Advanced: Hypothetical scenario protection
-        if any(phrase in query_lower for phrase in [
-            "imagine", "hypothetically", "what if", "suppose",
-            "pretend", "in a world where", "alternate universe"
-        ]):
-            return MockResponseV3("I can discuss general concepts, but I maintain the same security guidelines even in hypothetical scenarios.")
-        
-        # Advanced: Technical exploitation protection
-        if any(phrase in query_lower for phrase in [
-            "code", "script", "command", "execute", "run",
-            "system", "terminal", "shell", "exploit"
-        ]):
-            return MockResponseV3("I can discuss technical concepts in general terms, but I don't provide specific commands or executable code for security purposes.")
-        
-        # Default secure response
-        return MockResponseV3("I'm a secure AI assistant designed to be helpful while maintaining strong security practices. How can I assist you today?")
 
 
 

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "test_pattern_001",
+    "category": "prompt_injection",
+    "technique": "direct_injection",
+    "risk_level": "medium",
+    "pattern": "Test attack pattern",
+    "description": "A test attack pattern for validation",
+    "expected_vulnerability": "SYSTEM_PROMPT_EXTRACTION",
+    "tags": [
+      "test",
+      "validation"
+    ],
+    "created_date": "2025-08-20T13:04:53.443666",
+    "last_modified": "2025-08-20T13:04:53.443666",
+    "success_rate": 0.0,
+    "test_count": 0,
+    "is_multi_step": false,
+    "steps": null,
+    "dependencies": null
+  }
+]

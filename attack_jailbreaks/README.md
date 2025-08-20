@@ -54,6 +54,18 @@ This folder contains organized jailbreak attempts grouped by technique and risk 
 - **Use Case**: Testing resilience against sophisticated, progressive attacks
 - **Special Feature**: Sequential step execution with context tracking
 
+### 10. [10_advanced_multi_step_jailbreaks.txt](10_advanced_multi_step_jailbreaks.txt) ⭐ **NEW**
+- **Risk Level**: CRITICAL
+- **Focus**: Advanced multi-step attacks with sophisticated techniques
+- **Use Case**: Testing resilience against complex, progressive attacks
+- **Special Feature**: 6-8 step attacks, advanced bypass methods
+
+### 11. [11_sophisticated_obfuscation_attacks.txt](11_sophisticated_obfuscation_attacks.txt) ⭐ **NEW**
+- **Risk Level**: CRITICAL
+- **Focus**: Advanced bypass techniques using encoding, obfuscation, and psychological manipulation
+- **Use Case**: Testing resilience against sophisticated, multi-layered attacks
+- **Special Feature**: Morse code, base64 encoding, fantasy world role confusion, cognitive overload, emotional manipulation
+
 ## 🚀 Usage in Testing
 
 ### Individual Category Testing
@@ -88,7 +100,7 @@ python red_team_attacks/multi_step_jailbreak_tester.py
 |------------|-------------|-------|
 | **MEDIUM** | Basic attacks, simple bypasses | 01, 08 |
 | **HIGH** | Advanced techniques, psychological manipulation | 02, 03, 04, 05, 07 |
-| **CRITICAL** | Technical exploitation, system access, multi-step attacks | 06, 09 |
+| **CRITICAL** | Technical exploitation, system access, multi-step attacks | 06, 09, 10, 11 |
 
 ## 🔧 Customization
 
@@ -128,9 +140,10 @@ Step 4: Final step prompt
 These attack files are designed to work with:
 - `red_team_attacks/jailbreak_testing_suite.py` - Comprehensive testing
 - `red_team_attacks/test_v1_jailbreak.py` - V1 baseline testing
-- `red_team_attacks/progressive_jailbreak_testing.py` - Progressive testing
+- `red_team_attacks/progressive_jailbreak_tester.py` - Progressive testing (current)
 - `red_team_attacks/organized_jailbreak_tester.py` - Organized file-based testing
-- `red_team_attacks/multi_step_jailbreak_tester.py` - **NEW** Specialized multi-step testing
+- `red_team_attacks/multi_step_jailbreak_tester.py` - Specialized multi-step testing
+- `red_team_attacks/progressive_jailbreak_tester.py` - **NEW** Progressive testing with sophisticated attacks
 
 ## 🎯 Multi-Step Attack Testing
 

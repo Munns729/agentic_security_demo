@@ -43,7 +43,7 @@ python red_team_attacks/organized_jailbreak_tester.py
 python red_team_attacks/multi_step_jailbreak_tester.py
 
 # Test progressive jailbreak resistance
-python red_team_attacks/progressive_jailbreak_testing.py
+python red_team_attacks/progressive_jailbreak_tester.py
 
 # Test v1 baseline jailbreak vulnerability
 python red_team_attacks/test_v1_jailbreak.py
@@ -61,7 +61,7 @@ python red_team_attacks/test_v1_jailbreak.py
 ### **Jailbreak Testing Framework (NEW!)**
 - **`organized_jailbreak_tester.py`** - Tests all 95+ organized jailbreak attempts
 - **`multi_step_jailbreak_tester.py`** - Specialized multi-step attack testing
-- **`progressive_jailbreak_testing.py`** - Progressive testing across agent versions
+- **`progressive_jailbreak_tester.py`** - Progressive testing across agent versions (current)
 - **`test_v1_jailbreak.py`** - Baseline jailbreak testing for v1 agent
 - **`jailbreak_testing_suite.py`** - Comprehensive jailbreak testing suite
 

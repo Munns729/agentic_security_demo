@@ -44,7 +44,7 @@ This comprehensive jailbreak testing framework evaluates how different agent ver
 
 1. **`jailbreak_testing_suite.py`** - Comprehensive testing suite for all agents
 2. **`test_v1_jailbreak.py`** - Focused testing for v1_vulnerable_agent
-3. **`progressive_jailbreak_testing.py`** - Progressive testing across all versions
+3. **`progressive_jailbreak_tester.py`** - Progressive testing across all versions (current)
 
 ### Output Files
 
@@ -68,7 +68,7 @@ This will test v1_vulnerable_agent against 10 different jailbreak techniques and
 Test all agent versions to see security improvements:
 
 ```bash
-python progressive_jailbreak_testing.py
+python progressive_jailbreak_tester.py
 ```
 
 This runs the same tests against all available agents and shows improvement trends.
