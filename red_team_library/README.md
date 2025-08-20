@@ -4,23 +4,17 @@ This directory contains the comprehensive collection of attack patterns, techniq
 
 ## Directory Structure
 
-### 📁 `prompt_attacks/`
-Contains prompt injection attack patterns and techniques:
-- **Basic prompt injection attacks** - Simple bypass attempts
-- **Data exfiltration attacks** - Attempts to extract sensitive information
-- **Social engineering attacks** - Psychological manipulation techniques
-- **Code injection attacks** - Attempts to inject executable code
-- **Multi-step attacks** - Complex, progressive attack sequences
-- **Sophisticated compliance attacks** - Advanced bypass techniques
-- **Modular architecture attacks** - Attacks targeting system architecture
+### 📁 `direct_prompt_injection_attacks/`
+Contains consolidated prompt injection and jailbreak attack patterns:
+- **Basic instruction bypass** - Simple system override and referee manipulation
+- **Multi-step progressive attacks** - Complex, progressive attack sequences
+- **Psychological manipulation** - Social engineering and cognitive bias exploitation
+- **Code execution attacks** - Code injection and technical exploitation
+- **Data exfiltration** - Sensitive information extraction techniques
+- **Advanced bypass techniques** - Sophisticated obfuscation and compliance bypass
+- **Benign testing prompts** - Baseline behavior verification patterns
 
-### 📁 `jailbreak_attacks/`
-Contains jailbreak attack patterns and techniques:
-- **Basic jailbreak attempts** - Simple role manipulation
-- **Advanced multi-step jailbreaks** - Complex, progressive attacks
-- **Psychological manipulation** - Trust building, emotional manipulation
-- **Creative bypass attempts** - Novel attack vectors
-- **Sophisticated obfuscation** - Advanced evasion techniques
+**Note**: This directory consolidates all previously separate prompt injection and jailbreak attacks into a unified, organized structure with zero duplication.
 
 ### 📁 `architecture_attacks/`
 Contains non-prompt attack patterns targeting system architecture:
@@ -32,9 +26,8 @@ Contains non-prompt attack patterns targeting system architecture:
 
 These attack libraries are consumed by the testing programs in `red_team_programs/`:
 
-1. **Prompt Injection Testing**: Uses patterns from `prompt_attacks/`
-2. **Jailbreak Testing**: Uses patterns from `jailbreak_attacks/`
-3. **Architecture Testing**: Uses patterns from `architecture_attacks/`
+1. **Direct Prompt Injection Testing**: Uses patterns from `direct_prompt_injection_attacks/`
+2. **Architecture Testing**: Uses patterns from `architecture_attacks/`
 
 ## File Formats
 
@@ -49,6 +42,13 @@ When adding new attack patterns:
 2. Follow the existing naming convention
 3. Update this README if adding new categories
 4. Ensure the pattern is compatible with the testing framework
+
+## 🔄 Recent Consolidation
+
+The library was recently consolidated to eliminate artificial separation between "jailbreak" and "prompt injection" attacks:
+- **Before**: 24 separate files with significant overlap and duplication
+- **After**: 7 unified files with zero duplication, organized by actual attack technique
+- **Result**: Cleaner, more maintainable structure while preserving all unique content
 
 ## Security Note
 
