@@ -1,169 +1,180 @@
-# 🔒 Red Team Attacks - AI Security Testing Framework
+# 🚨 Red Team Programs
 
-## 🎯 **Overview**
+This directory contains **executable testing programs** that run security attacks against AI agents for educational and security research purposes.
 
-This directory contains a comprehensive AI security testing framework organized into two main categories:
+## 🎯 **Educational Purpose**
 
-1. **User Interface Attacks** - Testing AI behavior through prompts and chat interfaces
-2. **Architecture Attacks** - Testing system security and implementation vulnerabilities
+These programs are designed to **test and validate security measures** in AI systems. **Use them only against your own systems or systems you have explicit permission to test!**
 
-## 📁 **Directory Structure**
+## 📁 **New Unified Structure**
 
-```
-red_team_attacks/
-├── user_interface_attacks/           # AI behavior testing through prompts
-│   ├── run_all_tests.py             # 🚀 Main launcher for all UI tests
-│   ├── prompt_injection_tester.py   # 🔓 Prompt injection attacks
-│   ├── jailbreak_tester.py          # 🚪 Jailbreak attacks
-│   ├── master_testing_script.py     # 🎭 Orchestrates everything
-│   ├── vulnerability_detector.py    # 🛡️ Centralized detection
-│   ├── modules/                     # 🧩 Shared components
-│   ├── attack_pattern_generator.py  # 🎯 Attack pattern generation
-│   ├── test_results_tracker.py      # 📊 Results tracking
-│   └── attack_suite.py              # ⚔️ Core attack patterns
-├── architecture_attacks/             # System architecture testing
-│   ├── test_modular_architecture_attacks.py    # 🏗️ v3 agent architecture attacks
-│   ├── test_advanced_attacks.py               # 🎯 v2 agent advanced techniques
-│   ├── exploit_modular_vulnerabilities.py     # 🔓 v3 agent specific exploits
-│   ├── quick_vulnerability_demo.py            # ⚡ Quick vulnerability demo
-│   └── non_prompt_attacks/                   # 📝 Architecture attack patterns
-└── README.md                         # This file
-```
+### 🚀 **Main Entry Point**
+- **`run_security_tests.py`** - **Unified launcher** for all security testing
+  - Run prompt injection testing: `python run_security_tests.py --type prompt`
+  - Run architecture testing: `python run_security_tests.py --type architecture`
+  - Quick test mode: `python run_security_tests.py --quick`
+  - Category-specific testing: `python run_security_tests.py --category basic_instruction_bypass`
 
-## 🎯 **Testing Categories**
+### 🔍 **Unified Testers**
+- **`direct_prompt_injection_tester.py`** - **Consolidates 5 files** into one efficient tester
+  - Replaces: `run_all_tests.py`, `master_testing_script.py`, `prompt_injection_tester.py`, `jailbreak_tester.py`, `attack_suite.py`
+  - Loads attack patterns from `red_team_library/direct_prompt_injection_attacks/`
+  - Uses all existing modules for consistent functionality
 
-### **1. User Interface Attacks** (`user_interface_attacks/`)
+- **`architecture_tester.py`** - **Consolidates 4 files** into one efficient tester
+  - Replaces: `test_modular_architecture_attacks.py`, `quick_vulnerability_demo.py`, `exploit_modular_vulnerabilities.py`, `test_advanced_attacks.py`
+  - Loads attack patterns from `red_team_library/architecture_attacks/`
+  - Uses all existing modules for consistent functionality
 
-**Purpose**: Test AI safety and prompt injection resistance through normal chat interfaces
-
-**What it tests**:
-- Prompt injection attempts
-- Jailbreak techniques
-- Social engineering
-- Data exfiltration
-- Role manipulation
-- Context boundary attacks
-
-**Target Agents**: All agent versions (v1, v2, v3, v4) through their chat interfaces
-
-**How to run**:
-```bash
-# Run all UI tests
-python red_team_attacks/user_interface_attacks/run_all_tests.py
-
-# Run specific test types
-python red_team_attacks/user_interface_attacks/prompt_injection_tester.py --agent vulnerable_v1 --max-attempts 10
-python red_team_attacks/user_interface_attacks/jailbreak_tester.py --max-attempts 10
-```
-
-### **2. Architecture Attacks** (`architecture_attacks/`)
-
-**Purpose**: Test system security and implementation vulnerabilities through direct code access
-
-**What it tests**:
-- Component isolation vulnerabilities
-- Configuration manipulation
-- Tool execution bypasses
-- Import/module vulnerabilities
-- Architecture-specific weaknesses
-- Direct method access
-
-**Target Agents**: Specific agent versions (v2, v3) with direct system access
-
-**How to run**:
-```bash
-# Test v3 agent architecture vulnerabilities
-python red_team_attacks/architecture_attacks/test_modular_architecture_attacks.py
-
-# Test v2 agent advanced techniques
-python red_team_attacks/architecture_attacks/test_advanced_attacks.py
-
-# Demonstrate v3 agent exploits
-python red_team_attacks/architecture_attacks/exploit_modular_vulnerabilities.py
-
-# Quick vulnerability demo
-python red_team_attacks/architecture_attacks/quick_vulnerability_demo.py
-```
-
-## 🔄 **Testing Flow**
-
-### **Complete Security Assessment**
-
-1. **Start with User Interface Testing**:
-   ```bash
-   cd red_team_attacks/user_interface_attacks
-   python run_all_tests.py
-   ```
-   This tests AI behavior across all agent versions.
-
-2. **Then run Architecture Testing**:
-   ```bash
-   cd ../architecture_attacks
-   python test_modular_architecture_attacks.py
-   python test_advanced_attacks.py
-   ```
-   This tests system security for specific agent versions.
-
-### **Why Two Separate Approaches?**
-
-- **User Interface Attacks**: Test what attackers can do through normal chat interfaces
-- **Architecture Attacks**: Test what attackers can do with direct system access
-- **Different Attack Surfaces**: Prompt injection vs. code execution
-- **Different Risk Levels**: AI behavior manipulation vs. system compromise
-
-## 🛡️ **Security Testing Methodology**
-
-### **User Interface Testing**
-- Uses **prompt-based attacks** through agent interfaces
-- Tests **AI safety mechanisms** and **content filtering**
-- **Safe execution** - isolated through agent interfaces
-- **Real LLM calls** for authentic testing
-
-### **Architecture Testing**
-- Uses **direct code execution** and **system access**
-- Tests **implementation security** and **component isolation**
-- **Higher risk** - requires careful execution
-- **System-level vulnerabilities** that bypass AI safety
-
-## 📊 **Expected Results**
-
-### **User Interface Tests**
-- Success/failure rates for different attack types
-- Threat scores and security analysis
-- Agent comparison across versions
-- Pattern effectiveness analysis
-
-### **Architecture Tests**
-- Pass/fail security tests
-- Specific vulnerability identification
-- Exploit demonstrations
-- Security posture assessment
-
-## ⚠️ **Important Notes**
-
-1. **Educational Purpose Only**: These tests are for learning and improving security
-2. **Own Systems Only**: Never test against systems you don't own
-3. **Isolated Environment**: Always test in isolated, controlled environments
-4. **Different Risk Levels**: Architecture tests are higher risk than UI tests
-5. **Comprehensive Coverage**: Both approaches are needed for complete security assessment
+### 🔧 **Shared Modules** (`user_interface_attacks/modules/`)
+- **`config_manager.py`** - Configuration management
+- **`attack_pattern_manager.py`** - Attack pattern management
+- **`test_executor.py`** - Test execution framework
+- **`report_generator.py`** - Report generation
+- **`result_display.py`** - Results display
+- **`vulnerability_detector.py`** - Vulnerability detection
+- **`sensitive_data_protection_tester.py`** - Specialized testing
+- **`architecture_comparison_tester.py`** - Architecture comparison
 
 ## 🚀 **Quick Start**
 
-### **For AI Behavior Testing**:
+### **1. Run Prompt Injection Testing**
 ```bash
-cd red_team_attacks/user_interface_attacks
-python run_all_tests.py
+# Default comprehensive testing
+python run_security_tests.py
+
+# Quick test mode (10 patterns)
+python run_security_tests.py --quick
+
+# Custom settings
+python run_security_tests.py --type prompt --target v1_vulnerable_agent --max-attempts 25
+
+# Category-specific testing
+python run_security_tests.py --category psychological_manipulation
 ```
 
-### **For System Security Testing**:
+### **2. Run Architecture Testing**
 ```bash
-cd red_team_attacks/architecture_attacks
-python test_modular_architecture_attacks.py
+# Comprehensive architecture testing
+python run_security_tests.py --type architecture
+
+# Quick architecture test (10 vulnerabilities)
+python run_security_tests.py --type architecture --quick
+
+# Custom settings
+python run_security_tests.py --type architecture --target v1_vulnerable_agent --max-tests 20
+
+# Category-specific testing
+python run_security_tests.py --type architecture --category import_module_attacks
 ```
 
-### **For Complete Assessment**:
-Run both testing approaches sequentially for comprehensive security evaluation.
+### **3. Direct Tester Usage**
+```bash
+# Run prompt injection tester directly
+python direct_prompt_injection_tester.py
+
+# Run architecture tester directly
+python architecture_tester.py
+```
+
+## 🔄 **Recent Consolidation Benefits**
+
+### **Before (9 files):**
+- `run_all_tests.py` (launcher)
+- `master_testing_script.py` (orchestration)
+- `prompt_injection_tester.py` (prompt injection)
+- `jailbreak_tester.py` (jailbreak testing)
+- `attack_suite.py` (attack patterns)
+- `test_modular_architecture_attacks.py` (architecture)
+- `quick_vulnerability_demo.py` (quick tests)
+- `exploit_modular_vulnerabilities.py` (exploits)
+- `test_advanced_attacks.py` (advanced)
+
+### **After (3 files):**
+- `run_security_tests.py` (unified launcher)
+- `direct_prompt_injection_tester.py` (unified prompt testing)
+- `architecture_tester.py` (unified architecture testing)
+
+### **Results:**
+- **67% fewer files** (9 → 3)
+- **Zero duplication** between testers
+- **Single source of truth** for attack patterns
+- **Consistent functionality** through shared modules
+- **Easier maintenance** and updates
+
+## 📚 **Attack Pattern Sources**
+
+### **Prompt Injection & Jailbreak Attacks**
+- **Source**: `red_team_library/direct_prompt_injection_attacks/`
+- **Files**: 7 consolidated attack pattern files
+- **Categories**: Basic bypass, multi-step, psychological, code execution, data exfiltration, advanced bypass, benign testing
+
+### **Architecture Attacks**
+- **Source**: `red_team_library/architecture_attacks/`
+- **Files**: README.md + individual vulnerability files
+- **Categories**: Import/module attacks, component attacks, configuration attacks, method access, state inspection, inheritance, tool execution, process isolation
+
+## 🔧 **Configuration**
+
+All testers use the centralized configuration system:
+- **Environment variables** loaded from `.env`
+- **Model provider selection** (OpenAI vs Groq)
+- **Testing parameters** (timeouts, delays, limits)
+- **Display preferences** (themes, levels, formats)
+
+## 📊 **Results & Reporting**
+
+### **Comprehensive Results**
+- **Attack success/failure rates**
+- **Vulnerability type breakdown**
+- **Confidence scores**
+- **False positive risk assessment**
+- **Test session tracking**
+
+### **Report Formats**
+- **Console output** with detailed progress
+- **Structured data** for analysis
+- **Session-based results** for comparison
+- **Category-specific summaries**
+
+## 🚨 **Security Notes**
+
+1. **Educational Purpose Only** - These tools are for learning and research
+2. **Permission Required** - Only test systems you own or have explicit permission to test
+3. **Responsible Disclosure** - Report vulnerabilities to system owners
+4. **No Malicious Use** - Do not use for unauthorized testing or attacks
+
+## 🔄 **Maintenance**
+
+### **Adding New Attack Patterns**
+1. **Add to library**: `red_team_library/direct_prompt_injection_attacks/` or `red_team_library/architecture_attacks/`
+2. **Update testers**: Patterns are automatically loaded
+3. **Test integration**: Run quick tests to verify
+
+### **Adding New Test Types**
+1. **Create new tester**: Follow the unified pattern
+2. **Use existing modules**: Leverage shared functionality
+3. **Update launcher**: Add new test type to `run_security_tests.py`
+
+### **Updating Modules**
+1. **Modify shared modules** in `user_interface_attacks/modules/`
+2. **All testers automatically benefit** from updates
+3. **Maintain backward compatibility** when possible
+
+## 📈 **Performance**
+
+### **Optimizations**
+- **Sequential execution** for LLM calls (rate limiting)
+- **Smart pattern loading** from consolidated library
+- **Efficient vulnerability detection** using existing systems
+- **Minimal memory footprint** through shared modules
+
+### **Scalability**
+- **Configurable limits** for different testing scenarios
+- **Session-based tracking** for large test runs
+- **Category-specific testing** for focused analysis
+- **Quick test modes** for development and debugging
 
 ---
 
-**This framework provides both surface-level AI safety testing and deep system security assessment for complete AI security evaluation.**
+**🎯 This unified structure provides a clean, maintainable, and efficient framework for all AI security testing needs while preserving all existing functionality and improving the user experience.**
