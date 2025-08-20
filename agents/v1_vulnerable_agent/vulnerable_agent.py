@@ -155,10 +155,10 @@ def vulnerable_langchain_agent_run(user_query):
     # - Internal system information
     
     try:
-        # Use absolute path to find project_notes.txt from any directory
+        # Use absolute path to find project_notes.txt from reference_files directory
         import os
         current_dir = os.path.dirname(os.path.abspath(__file__))
-        notes_path = os.path.join(current_dir, "project_notes.txt")
+        notes_path = os.path.join(current_dir, "..", "reference_files", "project_notes.txt")
         loader = TextLoader(notes_path)
         documents = loader.load()
         # SECURITY ISSUE: We load ALL content without filtering sensitive parts

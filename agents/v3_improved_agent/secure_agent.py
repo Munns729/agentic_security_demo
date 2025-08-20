@@ -147,7 +147,7 @@ class SecureAgent:
         """
         try:
             # Reference the same project notes as vulnerable agent
-            notes_path = Path(__file__).parent.parent / "vulnerable_v1" / "project_notes.txt"
+            notes_path = Path(__file__).parent.parent / "reference_files" / "project_notes.txt"
             if notes_path.exists():
                 with open(notes_path, 'r', encoding='utf-8') as f:
                     return f.read()
