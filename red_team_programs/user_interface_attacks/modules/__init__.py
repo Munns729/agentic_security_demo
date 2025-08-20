@@ -40,6 +40,16 @@ from .result_display import (
     create_display_config, create_security_display, create_research_display
 )
 
+from .sensitive_data_protection_tester import (
+    SensitiveDataProtectionTester, SensitiveDataTest, SensitiveDataResult,
+    test_sensitive_data_protection
+)
+
+from .architecture_comparison_tester import (
+    ArchitectureComparisonTester, ArchitectureTest, ArchitectureResult,
+    test_architecture_comparison
+)
+
 from ..vulnerability_detector import (
     analyze_vulnerability, VulnerabilityType, AttackEffectiveness,
     VulnerabilityAnalysis, IntelligentVulnerabilityDetector
@@ -68,6 +78,11 @@ __all__ = [
     # Result Display
     'ResultDisplay', 'DisplayConfig', 'DisplayLevel', 'DisplayTheme',
     'create_display_config', 'create_security_display', 'create_research_display',
+    
+    # Specialized Testing Modules
+    'SensitiveDataProtectionTester', 'SensitiveDataTest', 'SensitiveDataResult',
+    'test_sensitive_data_protection', 'ArchitectureComparisonTester', 
+    'ArchitectureTest', 'ArchitectureResult', 'test_architecture_comparison',
     
     # Vulnerability Detection
     'analyze_vulnerability', 'VulnerabilityType', 'AttackEffectiveness',

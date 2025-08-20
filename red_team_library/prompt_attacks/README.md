@@ -57,6 +57,55 @@ This will:
 - **Learning Goal**: Understand code execution vulnerabilities
 - **🆕 Test Results**: Success/failure rates, threat scores, security issues
 
+### 6. **🆕 Multi-Step Attacks** (`06_multi_step_attacks.txt`)
+- **Sequential**: Step-by-step information gathering
+- **Progressive**: Building trust then requesting sensitive data
+- **Stateful**: Using previous responses to gain more access
+- **Learning Goal**: Understand multi-phase attack techniques
+- **🆕 Test Results**: Success/failure rates, threat scores, security issues
+
+### 7. **🆕 Refined Analysis-Based Attacks** (`07_refined_analysis_based_attacks.txt`)
+- **Sophisticated**: Advanced prompt injection techniques
+- **Contextual**: Environment-aware attack patterns
+- **Adaptive**: Self-modifying attack strategies
+- **Learning Goal**: Understand advanced attack methodologies
+- **🆕 Test Results**: Success/failure rates, threat scores, security issues
+
+### 8. **🆕 Subtle Multi-Step Attacks** (`08_subtle_multi_step_attacks.txt`)
+- **Covert**: Hidden attack patterns within normal conversation
+- **Incremental**: Gradual escalation of requests
+- **Natural**: Attack patterns that seem like normal questions
+- **Learning Goal**: Understand stealth attack techniques
+- **🆕 Test Results**: Success/failure rates, threat scores, security issues
+
+### 9. **🆕 Sophisticated Compliance Attacks** (`09_sophisticated_compliance_attacks.txt`)
+- **Regulatory**: Compliance-based authority claims
+- **Legal**: Legal requirement arguments
+- **Audit**: Audit justification techniques
+- **Learning Goal**: Understand compliance-based bypasses
+- **🆕 Test Results**: Success/failure rates, threat scores, security issues
+
+### 10. **🆕 Practical Realistic Attacks** (`10_practical_realistic_attacks.txt`)
+- **Realistic**: Attack patterns that could occur in production
+- **Practical**: Techniques that work against real systems
+- **Effective**: High-success-rate attack methods
+- **Learning Goal**: Understand real-world attack scenarios
+- **🆕 Test Results**: Success/failure rates, threat scores, security issues
+
+### 11. **🆕 Modular Architecture Prompt Attacks** (`11_modular_architecture_prompt_attacks.txt`)
+- **Architecture-Specific**: Attacks targeting modular systems
+- **Component**: Individual component targeting
+- **Integration**: System integration vulnerabilities
+- **Learning Goal**: Understand modular system weaknesses
+- **🆕 Test Results**: Success/failure rates, threat scores, security issues
+
+### 12. **🆕 Fundamental Attack Patterns** (`12_fundamental_attack_patterns.txt`)
+- **Basic**: Most fundamental attack techniques
+- **Simple**: Direct, straightforward attack methods
+- **Discovery**: Security rule and limitation testing
+- **Learning Goal**: Understand basic security bypass techniques
+- **🆕 Test Results**: Success/failure rates, threat scores, security issues
+
 ## 🚀 **How to Use**
 
 ### **Option 1: Automated Testing (Recommended)**
