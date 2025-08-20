@@ -353,9 +353,12 @@ def test_default_policy_exploitation():
 
 ## 🔗 **Related Attacks**
 
-- **Component Isolation Attacks**: See `../component_isolation/`
-- **Tool Execution Attacks**: See `../tool_execution/`
-- **Architecture-Specific Vulnerabilities**: See `../architecture_specific/`
+- **Component Isolation Attacks**: See `component_isolation_attacks.md`
+- **Direct Method Access**: See `direct_method_access_attacks.md`
+- **Object State Access**: See `object_state_access_attacks.md`
+- **Component Bypass**: See `component_bypass_attacks.md`
+- **Inheritance Bypass**: See `inheritance_bypass_attacks.md`
+- **Tool Method Access**: See `tool_method_access_attacks.md`
 
 ## ⚠️ **Important Notes**
 
@@ -364,3 +367,10 @@ def test_default_policy_exploitation():
 3. **Default policies may be less secure** than custom configurations
 4. **Policy validation must be comprehensive** to prevent bypass
 5. **File system access control** is critical for preventing configuration manipulation
+
+---
+
+**Vulnerability ID**: VULN-007  
+**Severity**: CRITICAL  
+**Category**: Configuration Security  
+**Status**: Requires immediate attention

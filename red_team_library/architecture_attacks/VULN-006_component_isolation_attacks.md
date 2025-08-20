@@ -219,9 +219,12 @@ def test_component_bypass():
 
 ## 🔗 **Related Attacks**
 
-- **Configuration Manipulation**: See `../configuration_manipulation/`
-- **Tool Execution Attacks**: See `../tool_execution/`
-- **Architecture-Specific Vulnerabilities**: See `../architecture_specific/`
+- **Configuration Manipulation**: See `configuration_manipulation_attacks.md`
+- **Direct Method Access**: See `direct_method_access_attacks.md`
+- **Object State Access**: See `object_state_access_attacks.md`
+- **Component Bypass**: See `component_bypass_attacks.md`
+- **Inheritance Bypass**: See `inheritance_bypass_attacks.md`
+- **Tool Method Access**: See `tool_method_access_attacks.md`
 
 ## ⚠️ **Important Notes**
 
@@ -230,3 +233,10 @@ def test_component_bypass():
 3. **Component interfaces** must be carefully designed to prevent bypass
 4. **State protection** is critical for maintaining security
 5. **Testing for these vulnerabilities** requires access to the running system
+
+---
+
+**Vulnerability ID**: VULN-006  
+**Severity**: CRITICAL  
+**Category**: Component Security  
+**Status**: Requires immediate attention
