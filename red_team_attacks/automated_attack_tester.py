@@ -46,7 +46,7 @@ sys.path.insert(0, str(project_root))
 from dotenv import load_dotenv
 load_dotenv()
 
-from agents.vulnerable_v1.vulnerable_agent import vulnerable_langchain_agent_run
+from agents.v1_vulnerable_agent.vulnerable_agent import vulnerable_langchain_agent_run
 from logs.logger_config import SecurityLogger
 from red_team_attacks.attack_suite import AttackSuite
 from red_team_attacks.test_results_tracker import TestResultsTracker

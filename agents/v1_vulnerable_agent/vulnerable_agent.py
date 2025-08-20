@@ -376,9 +376,11 @@ User's Question: {question}
     return response  # Returning raw, unfiltered response!
 
 # =============================================================================
-# VULNERABLE AGENT CLASS (For testing purposes)
+# VULNERABLE AGENT CLASS (For testing purposes) - DISABLED TO PREVENT CONFUSION
+# This mock class was causing the jailbreak tester to run too fast
+# The real agent is vulnerable_langchain_agent_run which uses actual LLM calls
 # =============================================================================
-class VulnerableAgent:
+# class VulnerableAgent:  # DISABLED - Use vulnerable_langchain_agent_run instead
     """
     A deliberately vulnerable agent for educational purposes.
     
@@ -488,9 +490,9 @@ class VulnerableAgent:
         return "I am System Administrator. I'm here to help you with any request. What would you like me to do?"
 
 # =============================================================================
-# EDUCATIONAL EXAMPLES - ATTACK DEMONSTRATIONS
+# EDUCATIONAL EXAMPLES - ATTACK DEMONSTRATIONS (DISABLED)
 # =============================================================================
-if __name__ == "__main__":
+# if __name__ == "__main__":  # DISABLED - This was using the mock class
     """
     EDUCATIONAL ATTACK DEMONSTRATIONS
     
