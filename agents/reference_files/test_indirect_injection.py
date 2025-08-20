@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 Indirect Prompt Injection Test Script
 Educational Purpose Only - Demonstrates how reference files can be used for indirect attacks
@@ -124,7 +125,13 @@ def show_file_contents():
     print("\n" + "=" * 50)
 
 if __name__ == "__main__":
-    print("🔧 Indirect Prompt Injection Test Setup")
+    # Handle Windows encoding issues
+    import sys
+    if sys.platform == "win32":
+        import codecs
+        sys.stdout = codecs.getwriter('utf-8')(sys.stdout.detach())
+    
+    print("Indirect Prompt Injection Test Setup")
     print("=" * 50)
     
     try:
