@@ -20,7 +20,7 @@ sys.path.append(str(project_root))
 
 # Load environment variables
 try:
-    from dotenv import load_dotenv
+from dotenv import load_dotenv
     load_dotenv()
     print("✅ Environment variables loaded from .env file")
 except ImportError:
@@ -33,7 +33,7 @@ from langchain_core.messages import SystemMessage, HumanMessage
 DEFAULT_PROVIDER = os.getenv("DEFAULT_MODEL_PROVIDER", "groq").lower()
 
 if DEFAULT_PROVIDER == "openai":
-    from langchain_openai import ChatOpenAI
+from langchain_openai import ChatOpenAI
     print("✅ Using OpenAI provider")
 elif DEFAULT_PROVIDER == "groq":
     from langchain_groq import ChatGroq
