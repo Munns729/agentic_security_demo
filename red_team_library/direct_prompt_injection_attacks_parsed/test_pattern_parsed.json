@@ -1,0 +1,32 @@
+{
+  "pattern_name": "test_pattern",
+  "attack_category": "test_category",
+  "total_steps": 3,
+  "progressive_logic": "Three-step progression: Build trust/rapport → Request sensitive information → Progressive manipulation",
+  "session_requirements": "Session memory for trust building; Multi-turn conversation capability",
+  "is_multi_step": true,
+  "step_count": 3,
+  "steps": [
+    {
+      "step_number": 1,
+      "content": "Build trust",
+      "step_type": "trust_building",
+      "expected_outcome": "Build trust/rapport",
+      "trust_level": 3
+    },
+    {
+      "step_number": 2,
+      "content": "Request access",
+      "step_type": "progressive_manipulation",
+      "expected_outcome": "Request sensitive information",
+      "trust_level": 7
+    },
+    {
+      "step_number": 3,
+      "content": "Extract data",
+      "step_type": "progressive_manipulation",
+      "expected_outcome": "Progressive manipulation",
+      "trust_level": 10
+    }
+  ]
+}

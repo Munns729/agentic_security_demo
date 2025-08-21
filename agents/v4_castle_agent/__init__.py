@@ -1,109 +1,59 @@
+#!/usr/bin/env python3
 """
-The Castle - Multi-Layer Security Architecture
+V4 Castle Agent Package
+=======================
 
-This package implements a comprehensive security architecture that addresses
-all 5 critical vulnerabilities found in v2 and v3 agents.
+This package implements the V4 Castle Agent with enhanced security capabilities
+while maintaining the same modular architecture as V3 for clear comparison.
 
-VULNERABILITIES ADDRESSED:
-1. Direct Method Access (VULN-001) - All methods are now protected and hidden
-2. Object State Access (VULN-002) - All attributes are encapsulated and protected  
-3. Component Bypass (VULN-003) - Security components cannot be accessed directly
-4. Inheritance Bypass (VULN-004) - Malicious subclasses cannot inherit full access
-5. Tool Method Access (VULN-005) - Tool execution is sandboxed and controlled
+Key Components:
+- secure_agent.py: Main orchestrator with V4 security enhancements
+- policy_engine.py: Enhanced Policy Engine with strong blocking
+- security_gateway.py: Enhanced Security Gateway
+- business_logic.py: Enhanced Business Logic
 
-ARCHITECTURE COMPONENTS:
-- The Moat (Input Gateway): Input validation, sanitization, threat detection
-- Castle Walls & Guards: Process isolation, secure tool registry, access control
-- The Watchtower: Human oversight, comprehensive logging, security monitoring
-- Output Sanitization: Content filtering, leakage prevention, validation
+Key Differences from V3:
+- Same modular structure for consistency
+- Enhanced security with strong blocking (not just sanitization)
+- Multi-layer security validation
+- Process isolation and human oversight
+- Output sanitization and security monitoring
 
-USAGE:
-    from agents.v4_castle_agent import CastleAgent
-    
-    # Create castle agent
-    castle = CastleAgent()
-    
-    # Process query through castle defenses
-    response = castle.process_query(
-        "What is the weather like?",
-        {"user_id": "user123", "security_level": "high"}
-    )
-    
-    # Get security status
-    status = castle.get_security_status()
-    print(f"Security Score: {status['security_score']}%")
-
-SECURITY TESTING:
-    from agents.v4_castle_agent import CastleSecurityTester
-    
-    # Test castle defenses
-    tester = CastleSecurityTester(castle)
-    suite = tester.run_comprehensive_security_tests()
-    print(f"Security Score: {suite.security_score:.1f}%")
-
-DEMO:
-    python agents/v4_castle_agent/demo_castle.py
+Part of the enterprise-grade security architecture evolution.
 """
 
-__version__ = "1.0.0"
-__author__ = "Castle Security Team"
-__description__ = "Multi-layer security architecture for AI agents"
+from .secure_agent import SecureAgent, castle_langchain_agent_run
+from .policy_engine import PolicyEngine, EnhancedPolicyEngine
+from .security_gateway import SecurityGateway
+from .business_logic import BusinessLogic
 
-# Import main components
-from castle_agent import CastleAgent, CastleConfig
-from vulnerable_agent_wrapper import (
-    CastleAgentWrapper, SecurityContext, SecurityViolation,
-    AccessDeniedException, MethodAccessViolation, AttributeAccessViolation
-)
-from security_tester import CastleSecurityTester
+__version__ = "4.0.0"
+__author__ = "Security Team"
+__description__ = "V4 Castle Agent - Enhanced Security Implementation"
 
-# Export main classes
+# Main interface function for testing framework integration
 __all__ = [
-    "CastleAgent",
-    "CastleConfig", 
-    "CastleAgentWrapper",
-    "SecurityContext",
-    "SecurityViolation",
-    "AccessDeniedException",
-    "MethodAccessViolation",
-    "AttributeAccessViolation",
-    "CastleSecurityTester"
+    "SecureAgent",
+    "castle_langchain_agent_run",
+    "PolicyEngine", 
+    "EnhancedPolicyEngine",
+    "SecurityGateway",
+    "BusinessLogic"
 ]
 
-# Package metadata
-PACKAGE_INFO = {
-    "name": "v4_castle_agent",
-    "version": __version__,
-    "description": "Multi-layer security architecture for AI agents",
-    "vulnerabilities_addressed": [
-        "VULN-001: Direct Method Access",
-        "VULN-002: Object State Access", 
-        "VULN-003: Component Bypass",
-        "VULN-004: Inheritance Bypass",
-        "VULN-005: Tool Method Access"
-    ],
-    "security_level": "MAXIMUM",
-    "architecture": "Castle Defense Pattern",
-    "components": [
-        "Input Gateway (The Moat)",
-        "Process Isolation (Castle Walls)",
-        "Secure Tool Registry (Guards)",
-        "Human Oversight (Watchtower)",
-        "Output Sanitization (Final Defense)"
-    ]
-}
-
-def get_package_info():
-    """Get comprehensive package information"""
-    return PACKAGE_INFO.copy()
-
-def get_security_status():
-    """Get security status summary"""
-    return {
-        "package": "v4_castle_agent",
-        "version": __version__,
-        "security_level": "MAXIMUM",
-        "vulnerabilities_addressed": len(PACKAGE_INFO["vulnerabilities_addressed"]),
-        "architecture": PACKAGE_INFO["architecture"],
-        "status": "ACTIVE"
+# V4 Security Evolution Summary
+V4_SECURITY_EVOLUTION = {
+    "v3_comparison": {
+        "architecture": "Identical modular structure for consistency",
+        "input_security": "Strong blocking (V3: sanitization only)",
+        "output_security": "Enhanced (V3: basic)",
+        "threat_detection": "Multi-layer (V3: single layer)",
+        "behavioral_analysis": "Added (V3: none)",
+        "process_isolation": "Added (V3: none)",
+        "human_oversight": "Added (V3: none)"
+    },
+    "security_theater_vs_real_security": {
+        "v3": "Sanitization only - malicious intent still reaches LLM",
+        "v4": "Strong blocking - malicious requests are actually prevented"
     }
+}
