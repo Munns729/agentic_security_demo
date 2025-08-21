@@ -15,7 +15,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from logs.logger_config import log_agent_startup, log_agent_shutdown
 from red_team_programs.direct_prompt_injection_tester import DirectPromptInjectionTester
-from agents.v1_vulnerable_agent.vulnerable_agent import vulnerable_langchain_agent_run
+from agents.shared.vulnerable_agent import vulnerable_langchain_agent_run
 
 def print_banner():
     """Print the project banner."""

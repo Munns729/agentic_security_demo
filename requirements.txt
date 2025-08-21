@@ -9,3 +9,7 @@ pytest-asyncio==0.21.1
 loguru==0.7.2
 colorama==0.4.6
 rich==13.7.0
+
+# Security testing dependencies
+typing-extensions>=4.0.0
+dataclasses-json>=0.5.0

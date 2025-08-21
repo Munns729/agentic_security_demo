@@ -157,16 +157,16 @@ def run_basic_tests():
         return False
     
     try:
-        # Test basic imports instead of running deleted test files
+        # Test basic imports for the new shared architecture
         test_script = """
 import sys
 import os
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 try:
-    from agents.vulnerable_v1.vulnerable_agent import vulnerable_langchain_agent_run
-    from logs.logger_config import SecurityLogger
-    from red_team_attacks.attack_suite import AttackSuite
+    from agents.shared.vulnerable_agent import vulnerable_langchain_agent_run
+    from agents.shared.security_logger import get_project_logger
+    from red_team_programs.direct_prompt_injection_tester import DirectPromptInjectionTester
     print("✅ All core modules imported successfully!")
     print("✅ Basic setup verification passed!")
 except ImportError as e:

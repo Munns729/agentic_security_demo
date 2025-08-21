@@ -16,6 +16,8 @@ Contains consolidated prompt injection and jailbreak attack patterns:
 
 **Note**: This directory consolidates all previously separate prompt injection and jailbreak attacks into a unified, organized structure with zero duplication.
 
+**New**: Attack patterns are now parsed and cached in `direct_prompt_injection_attacks_parsed/` for efficient testing.
+
 ### 📁 `architecture_attacks/`
 Contains non-prompt attack patterns targeting system architecture:
 - **Component isolation attacks** - Attempts to bypass security boundaries

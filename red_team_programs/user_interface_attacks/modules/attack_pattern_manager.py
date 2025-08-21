@@ -99,7 +99,7 @@ class AttackPatternManager:
     """Centralized manager for attack patterns"""
     
     def __init__(self, patterns_dir: Optional[Union[str, Path]] = None):
-        self.patterns_dir = Path(patterns_dir) if patterns_dir else Path("red_team_attacks/attack_patterns")
+        self.patterns_dir = Path(patterns_dir) if patterns_dir else Path("red_team_library/direct_prompt_injection_attacks")
         self.patterns_dir.mkdir(exist_ok=True)
         self.patterns: Dict[str, AttackPattern] = {}
         self.categories: Dict[AttackCategory, List[AttackPattern]] = {}

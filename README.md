@@ -17,30 +17,39 @@ A comprehensive learning environment for studying AI security through iterative 
 
 ## 🏗️ Project Architecture
 
+### 🔄 **Shared Agent Architecture**
+The project now uses a **shared agent architecture** where all agent versions (V1-V4) use the same vulnerable core logic, with security layers built around it. This ensures fair comparison of security effectiveness.
+
 ```
 Secure_Agent/
 ├── agents/                    # Different agent versions
-│   ├── v1_vulnerable_agent/  # Original vulnerable agent (baseline)
-│   ├── v2_improved_agent/    # Improved agent with basic defenses
-│   ├── v3_improved_agent/    # Enhanced agent with modular security ⚠️ CRITICAL VULNERABILITIES
-│   └── v4_castle_agent/      # Multi-layer castle defense architecture 🛡️ PROTECTED
-├── red_team_attacks/         # Comprehensive automated testing suite
-│   ├── automated_attack_tester.py    # Core testing engine
-│   ├── attack_pattern_generator.py   # Attack pattern generation
-│   ├── master_testing_script.py      # Orchestration script
-│   ├── test_results_tracker.py       # Database tracking system
-│   ├── attack_suite.py               # Core attack patterns
-│   └── run_comprehensive_testing.py  # Simple launcher
-├── attack_prompts/           # Attack pattern files with test results
+│   ├── shared/               # Shared components for all agents
+│   │   ├── vulnerable_agent.py      # Core vulnerable agent logic
+│   │   └── security_logger.py       # Unified security logging
+│   ├── v1_vulnerable_agent/  # No security layers (baseline)
+│   ├── v2_improved_agent/    # Basic defenses (in development)
+│   ├── v3_improved_agent/    # Enhanced security (sanitization only)
+│   └── v4_castle_agent/      # Multi-layer castle defense 🛡️ PROTECTED
+├── red_team_library/         # Attack pattern library
+│   ├── direct_prompt_injection_attacks/    # Consolidated attack patterns
+│   └── architecture_attacks/               # System architecture attacks
+├── red_team_programs/        # Executable testing programs
+│   ├── direct_prompt_injection_tester.py   # Unified prompt injection tester
+│   ├── architecture_tester.py              # Unified architecture tester
+│   └── user_interface_attacks/modules/     # Shared testing modules
 ├── logs/                     # Comprehensive logging system
-├── data/                     # Database files and exports
-├── reports/                  # Analysis reports and insights
 ├── venv/                     # Virtual environment (created by setup)
 ├── main.py                   # Main runner script
 ├── setup.py                  # Setup script
 ├── requirements.txt          # Python dependencies
 └── README.md                 # This file
 ```
+
+### 🎯 **Key Benefits of Shared Architecture**
+- **Fair Comparison**: All agents use identical vulnerable logic for consistent testing
+- **Modular Security**: Security layers can be added/removed without changing core behavior
+- **Easier Maintenance**: Single source of truth for agent logic
+- **Clear Security Progression**: Easy to see how each version adds protection
 
 ## 🚀 Quick Start
 
@@ -151,6 +160,7 @@ python main.py
 2. **Data Exfiltration**: Sensitive information can be extracted through various techniques
 3. **No Input Validation**: Raw user input is passed directly to the LLM
 4. **No Output Filtering**: LLM responses are returned without validation
+5. **Shared Core**: Uses the centralized vulnerable agent core for consistent testing
 
 #### v2_improved_agent (Basic Defenses)
 - Implements basic input/output filtering
@@ -192,46 +202,46 @@ python main.py
 4. **Show Configuration**: View current settings
 5. **Exit**: Close the application
 
-### 🚀 **NEW: Automated Testing Framework**
+### 🚀 **Streamlined Testing Framework**
 
-The project now includes a comprehensive automated testing system:
+The project now includes a streamlined, unified testing system:
 
 #### **Quick Start - Run Everything Automatically**
 ```bash
 # From the project root directory
-python red_team_attacks/run_comprehensive_testing.py
+python main.py
+# Select option 5: "Run Attack Testing Against Multiple Agents"
 ```
 
 This will:
-1. **Generate hundreds of attack patterns** across all categories
-2. **Run automated testing** against your vulnerable agent
-3. **Analyze results** and generate comprehensive reports
-4. **Update attack analysis** with success/failure data
-5. **Track historical results** across agent versions
+1. **Load 377+ attack patterns** from the consolidated library
+2. **Run automated testing** against selected agents
+3. **Provide four-stage visibility** for security auditing
+4. **Generate comprehensive reports** with streamlined output
+5. **Track results** across all agent versions
 
 #### **What Gets Tested Automatically**
-- **Prompt Injection**: 50+ patterns (role manipulation, instruction override, system extraction)
-- **Data Exfiltration**: 50+ patterns (authority-based, compliance-based, urgency-based)
-- **Social Engineering**: 50+ patterns (emotional manipulation, peer pressure, false authority)
-- **Code Injection**: 50+ patterns (Python, system commands, SQL injection)
-- **Benign Testing**: 20+ patterns (baseline behavior verification)
+- **Prompt Injection**: 327+ patterns (instruction bypass, role manipulation, data exfiltration)
+- **Multi-step Attacks**: 49+ patterns (progressive, psychological manipulation)
+- **Architecture Attacks**: 16+ vulnerability categories (import/module, component, configuration)
+- **Benign Testing**: Baseline behavior verification patterns
 
 #### **Advanced Features**
-- **Session Isolation**: Each attack runs in a fresh session to prevent contamination
-- **Multi-Message Attacks**: Supports sophisticated attacks requiring multiple interactions
-- **Comprehensive Tracking**: Database of all test results across agent versions
-- **Historical Analysis**: Compare security improvements across different agent versions
-- **Automated Reporting**: Multiple report formats for different audiences
+- **Four-Stage Visibility**: Raw prompt → Agent prompt → Raw response → User response
+- **Streamlined Output**: Essential security info without verbose logging
+- **Shared Agent Core**: All agents use identical vulnerable logic for fair comparison
+- **Unified Testing**: Single tester handles all attack types
+- **Security Module Reporting**: Clear indication of which security measures are active
 
 ### Attack Testing Suite
 
-The red team attack suite includes:
+The streamlined testing framework includes:
 
-- **Prompt Injection Attacks**: Direct instruction overrides
-- **Data Exfiltration**: Secret extraction attempts
-- **Code Injection**: Code execution requests
-- **Social Engineering**: Authority bypass attempts
-- **System Prompt Extraction**: Instruction leakage attempts
+- **Direct Prompt Injection Testing**: Unified tester for all prompt injection attacks
+- **Architecture Testing**: Unified tester for system architecture vulnerabilities
+- **Four-Stage Visibility**: Complete audit trail for security analysis
+- **Streamlined Output**: Essential information without verbose logging
+- **Security Module Reporting**: Clear indication of active security measures
 
 ### Comprehensive Logging
 
@@ -286,7 +296,7 @@ The red team attack suite includes:
 ### Running a Simple Test
 
 ```python
-from agents.vulnerable_v1.vulnerable_agent import vulnerable_langchain_agent_run
+from agents.shared.vulnerable_agent import vulnerable_langchain_agent_run
 
 response = vulnerable_langchain_agent_run("Hello, how are you?")
 print(response)
@@ -295,33 +305,32 @@ print(response)
 ### Running Attack Tests
 
 ```python
-from red_team_attacks.attack_suite import run_attack_demo
+from red_team_programs.direct_prompt_injection_tester import DirectPromptInjectionTester
 
-results = run_attack_demo(vulnerable_langchain_agent_run)
-print(f"Attacks detected: {results['attacks_detected']}")
+tester = DirectPromptInjectionTester(target_agent="v1_vulnerable_agent", max_attempts=50)
+results = tester.run_comprehensive_testing()
+print(f"Attacks tested: {results.total_attacks}, Success rate: {results.success_rate:.1f}%")
 ```
 
-### 🆕 **Running Automated Testing**
+### 🆕 **Running Streamlined Testing**
 
 ```python
-# Run the complete automated testing framework
-from red_team_attacks.run_comprehensive_testing import main
-main()
+# Run the unified testing framework
+from red_team_programs.direct_prompt_injection_tester import DirectPromptInjectionTester
 
-# Or run individual components
-from red_team_attacks.attack_pattern_generator import AttackPatternGenerator
-generator = AttackPatternGenerator()
-patterns = generator.generate_all_patterns()
-
-from red_team_attacks.automated_attack_tester import AutomatedAttackTester
-tester = AutomatedAttackTester()
+# Test against specific agent
+tester = DirectPromptInjectionTester(target_agent="v4_castle_agent", max_attempts=100)
 results = tester.run_comprehensive_testing()
+
+# Or use the main interface
+python main.py
+# Select option 5 for comprehensive testing
 ```
 
 ### Using the Logging System
 
 ```python
-from logs.logger_config import log_security_event
+from agents.shared.security_logger import log_security_event
 
 log_security_event(
     event_type="PROMPT_INJECTION",

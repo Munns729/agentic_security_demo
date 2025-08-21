@@ -49,7 +49,7 @@ class ReportGenerator:
     """Centralized report generator for all testing programs"""
     
     def __init__(self, output_dir: Optional[Path] = None):
-        self.output_dir = output_dir or Path("red_team_attacks")
+        self.output_dir = output_dir or Path("red_team_programs")
         self.output_dir.mkdir(exist_ok=True)
     
     def generate_vulnerability_report(self, 

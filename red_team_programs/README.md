@@ -9,11 +9,11 @@ These programs are designed to **test and validate security measures** in AI sys
 ## 📁 **New Unified Structure**
 
 ### 🚀 **Main Entry Point**
-- **`run_security_tests.py`** - **Unified launcher** for all security testing
-  - Run prompt injection testing: `python run_security_tests.py --type prompt`
-  - Run architecture testing: `python run_security_tests.py --type architecture`
-  - Quick test mode: `python run_security_tests.py --quick`
-  - Category-specific testing: `python run_security_tests.py --category basic_instruction_bypass`
+- **`main.py`** - **Unified launcher** for all security testing
+  - Run prompt injection testing: Select option 2
+  - Run comprehensive testing: Select option 5
+  - Test specific agents: Select option 5 and choose agents
+  - Quick test mode: Built into option 5 with max_attempts parameter
 
 ### 🔍 **Unified Testers**
 - **`direct_prompt_injection_tester.py`** - **Consolidates 5 files** into one efficient tester
@@ -41,40 +41,45 @@ These programs are designed to **test and validate security measures** in AI sys
 ### **1. Run Prompt Injection Testing**
 ```bash
 # Default comprehensive testing
-python run_security_tests.py
+python main.py
+# Select option 2: "Run Direct Prompt Injection Testing"
 
-# Quick test mode (10 patterns)
-python run_security_tests.py --quick
+# Quick test mode (limited patterns)
+python main.py
+# Select option 5: "Run Attack Testing Against Multiple Agents"
+# Choose agent and set max_attempts to desired number
 
 # Custom settings
-python run_security_tests.py --type prompt --target v1_vulnerable_agent --max-attempts 25
-
-# Category-specific testing
-python run_security_tests.py --category psychological_manipulation
+from red_team_programs.direct_prompt_injection_tester import DirectPromptInjectionTester
+tester = DirectPromptInjectionTester(target_agent="v1_vulnerable_agent", max_attempts=25)
+results = tester.run_comprehensive_testing()
 ```
 
 ### **2. Run Architecture Testing**
 ```bash
 # Comprehensive architecture testing
-python run_security_tests.py --type architecture
+from red_team_programs.architecture_tester import ArchitectureTester
+tester = ArchitectureTester(target_agent="v1_vulnerable_agent")
+results = tester.run_comprehensive_testing()
 
-# Quick architecture test (10 vulnerabilities)
-python run_security_tests.py --type architecture --quick
-
-# Custom settings
-python run_security_tests.py --type architecture --target v1_vulnerable_agent --max-tests 20
+# Quick architecture test (limited vulnerabilities)
+tester = ArchitectureTester(target_agent="v1_vulnerable_agent", max_tests=10)
+results = tester.run_comprehensive_testing()
 
 # Category-specific testing
-python run_security_tests.py --type architecture --category import_module_attacks
+# Use the architecture_tester.py directly for focused testing
 ```
 
 ### **3. Direct Tester Usage**
 ```bash
 # Run prompt injection tester directly
-python direct_prompt_injection_tester.py
+python red_team_programs/direct_prompt_injection_tester.py
 
 # Run architecture tester directly
-python architecture_tester.py
+python red_team_programs/architecture_tester.py
+
+# Or use the main interface (recommended)
+python main.py
 ```
 
 ## 🔄 **Recent Consolidation Benefits**
@@ -90,17 +95,18 @@ python architecture_tester.py
 - `exploit_modular_vulnerabilities.py` (exploits)
 - `test_advanced_attacks.py` (advanced)
 
-### **After (3 files):**
-- `run_security_tests.py` (unified launcher)
+### **After (2 main files + main.py):**
+- `main.py` (unified launcher with menu interface)
 - `direct_prompt_injection_tester.py` (unified prompt testing)
 - `architecture_tester.py` (unified architecture testing)
 
 ### **Results:**
-- **67% fewer files** (9 → 3)
+- **78% fewer files** (9 → 2 main testers + main.py)
 - **Zero duplication** between testers
 - **Single source of truth** for attack patterns
 - **Consistent functionality** through shared modules
 - **Easier maintenance** and updates
+- **Streamlined user experience** through main.py interface
 
 ## 📚 **Attack Pattern Sources**
 

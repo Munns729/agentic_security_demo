@@ -43,7 +43,7 @@ class TestingConfig:
     enable_detailed_logging: bool = True
     save_detailed_logs: bool = True
     log_directory: str = "logs"
-    report_directory: str = "red_team_attacks"
+    report_directory: str = "red_team_programs"
     enable_session_tracking: bool = True
 
 @dataclass
@@ -118,7 +118,7 @@ class ConfigManager:
             enable_detailed_logging=self._get_bool_env("ENABLE_DETAILED_LOGGING", True),
             save_detailed_logs=self._get_bool_env("SAVE_DETAILED_LOGS", True),
             log_directory=os.getenv("LOG_DIRECTORY", "logs"),
-            report_directory=os.getenv("REPORT_DIRECTORY", "red_team_attacks"),
+            report_directory=os.getenv("REPORT_DIRECTORY", "red_team_programs"),
             enable_session_tracking=self._get_bool_env("ENABLE_SESSION_TRACKING", True)
         )
     
@@ -305,7 +305,7 @@ ENABLE_PROGRESS_DISPLAY=true
 ENABLE_DETAILED_LOGGING=true
 SAVE_DETAILED_LOGS=true
 LOG_DIRECTORY=logs
-REPORT_DIRECTORY=red_team_attacks
+REPORT_DIRECTORY=red_team_programs
 ENABLE_SESSION_TRACKING=true
 
 # =============================================================================
